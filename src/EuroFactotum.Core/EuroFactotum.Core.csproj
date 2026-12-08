@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>EuroFactotum.Core</RootNamespace>
+    <AssemblyName>EuroFactotum.Core</AssemblyName>
+    <IsPackable>true</IsPackable>
+    <PackageId>EuroFactotum.Core</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>European.Social</Authors>
+    <Description>Hybrid post-quantum identity, W3C DID documents, SD-JWT selective disclosure and a Plan 9 Factotum-style capability agent for EuroFactotum.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageTags>post-quantum;ML-DSA;ML-KEM;Ed25519;X25519;DID;SD-JWT;eIDAS;Factotum;9P</PackageTags>
+    <RepositoryType>git</RepositoryType>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+  </ItemGroup>
+
+</Project>
