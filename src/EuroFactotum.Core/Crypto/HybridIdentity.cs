@@ -98,6 +98,28 @@ public sealed class HybridIdentity
     }
 
     /// <summary>
+    /// Signs <paramref name="payload"/> directly with Ed25519 and pure FIPS 204
+    /// ML-DSA-65 without adding an extra domain prefix (for wire protocols such
+    /// as <c>secstorechain-tx-v2</c> that supply their own domain separator).
+    /// </summary>
+    public HybridSignature SignRaw(byte[] payload)
+    {
+        ArgumentNullException.ThrowIfNull(payload);
+
+        var edSigner = new Ed25519Signer();
+        edSigner.Init(true, _ed25519Private);
+        edSigner.BlockUpdate(payload, 0, payload.Length);
+        var edSignature = edSigner.GenerateSignature();
+
+        var mlSigner = new MLDsaSigner(MLDsaParameters.ml_dsa_65, deterministic: true);
+        mlSigner.Init(true, _mlDsa65Private);
+        mlSigner.BlockUpdate(payload, 0, payload.Length);
+        var mlSignature = mlSigner.GenerateSignature();
+
+        return new HybridSignature(edSignature, mlSignature);
+    }
+
+    /// <summary>
     /// Verifies a hybrid signature. Returns <see langword="true"/> only when
     /// both Ed25519 and ML-DSA-65 verify. Malformed keys or signatures are
     /// treated as verification failures.
